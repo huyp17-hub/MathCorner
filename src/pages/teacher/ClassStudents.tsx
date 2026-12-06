@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import { AvatarWithNote } from '../../components/AvatarWithNote'
 import { AddStudentsDialog } from '../../components/classes/AddStudentsDialog'
 import { EditStudentDialog } from '../../components/classes/EditStudentDialog'
 import { ConfirmDialog, Modal } from '../../components/Modal'
@@ -181,6 +182,13 @@ function StudentsSection({
           {filtered.map((s, i) => (
             <li key={s.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
               <span className="hidden w-8 shrink-0 text-sm text-muted-warm/60 tabular-nums sm:block">{i + 1}</span>
+              <AvatarWithNote
+                avatarUrl={s.avatar_url}
+                fullName={s.full_name}
+                role="student"
+                note={s.note}
+                profileLink={`/teacher/profile/${s.id}`}
+              />
               <div className="min-w-0 flex-1">
                 <Link to={`/teacher/profile/${s.id}`} className="font-medium [overflow-wrap:anywhere] text-ink hover:text-coral-dark hover:underline">{s.full_name}</Link>
                 <p className="text-sm [overflow-wrap:anywhere] text-muted-warm">

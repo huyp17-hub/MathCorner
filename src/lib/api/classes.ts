@@ -13,7 +13,7 @@ export interface ClassInput {
   school_year: string | null
 }
 
-export type ClassStudent = Pick<Profile, 'id' | 'full_name' | 'student_code'> & {
+export type ClassStudent = Pick<Profile, 'id' | 'full_name' | 'student_code' | 'avatar_url' | 'note'> & {
   joined_at: string
   /** Tài khoản đăng nhập suy ra từ mã HS cho tài khoản do giáo viên tạo ({mã}@hs.local); null nếu không rõ. */
   email: string | null
@@ -86,11 +86,11 @@ export async function listClassStudents(classId: string): Promise<ClassStudent[]
   const rows = check(
     await supabase
       .from('class_members')
-      .select('joined_at, student:profiles!inner(id, full_name, student_code)')
+      .select('joined_at, student:profiles!inner(id, full_name, student_code, avatar_url, note)')
       .eq('class_id', classId),
   ) as unknown as Array<{
     joined_at: string
-    student: Pick<Profile, 'id' | 'full_name' | 'student_code'>
+    student: Pick<Profile, 'id' | 'full_name' | 'student_code' | 'avatar_url' | 'note'>
   }>
   return rows
     .map((r) => ({ ...r.student, joined_at: r.joined_at, email: managedLogin(r.student.student_code) }))
