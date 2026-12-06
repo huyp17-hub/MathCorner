@@ -30,7 +30,11 @@ const QuizReviewPage = lazy(() => import('./pages/student/QuizReviewPage'))
 const StudentDashboard = lazy(() => import('./pages/student/Dashboard'))
 const StudentClasses = lazy(() => import('./pages/student/Classes'))
 const MyAttendance = lazy(() => import('./pages/student/MyAttendance'))
+const ParentLayout = lazy(() => import('./pages/parent/ParentLayout'))
 const ParentDashboard = lazy(() => import('./pages/parent/Dashboard'))
+const LinkChild = lazy(() => import('./pages/parent/LinkChild'))
+const ChildAssignments = lazy(() => import('./pages/parent/ChildAssignments'))
+const ChildAttendance = lazy(() => import('./pages/parent/ChildAttendance'))
 
 /** Chuyển người dùng về trang chủ đúng vai trò. */
 function HomeRedirect() {
@@ -160,7 +164,12 @@ function RoutesInner() {
           </RequireRole>
         }
       >
-        <Route index element={<ParentDashboard />} />
+        <Route element={<ParentLayout />}>
+          <Route index element={<ParentDashboard />} />
+          <Route path="link" element={<LinkChild />} />
+          <Route path="assignments" element={<ChildAssignments />} />
+          <Route path="attendance" element={<ChildAttendance />} />
+        </Route>
         <Route path="profile" element={<UserProfile />} />
       </Route>
 

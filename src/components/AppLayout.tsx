@@ -43,6 +43,8 @@ const NAV_ITEMS: Record<Role, NavItem[]> = {
   ],
   parent: [
     { to: '/parent', label: 'Tổng quan', icon: <Home className="size-5" />, end: true },
+    { to: '/parent/assignments', label: 'Bài tập', icon: <BookOpen className="size-5" /> },
+    { to: '/parent/attendance', label: 'Điểm danh', icon: <ClipboardCheck className="size-5" /> },
   ],
 }
 
