@@ -23,6 +23,7 @@ const ClassLessonsTeacher = lazy(() => import('./pages/teacher/ClassLessons'))
 const ClassLessonsStudent = lazy(() => import('./pages/student/ClassLessons'))
 const StudentClassDetail = lazy(() => import('./pages/student/ClassDetail'))
 const UserProfile = lazy(() => import('./pages/UserProfile'))
+const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 const AssignmentList = lazy(() => import('./pages/student/AssignmentList'))
 const AssignmentDetail = lazy(() => import('./pages/student/AssignmentDetail'))
 const TakeQuiz = lazy(() => import('./pages/student/TakeQuiz'))
@@ -134,6 +135,7 @@ function RoutesInner() {
           <Route path="chat" element={<ClassChat />} />
         </Route>
         <Route path="profile" element={<UserProfile />} />
+        <Route path="profile/:userId" element={<PublicProfile />} />
       </Route>
 
       <Route
@@ -154,6 +156,7 @@ function RoutesInner() {
         <Route path="assignments/:assignmentId" element={<AssignmentDetail />} />
         <Route path="assignments/:assignmentId/quiz/:submissionId" element={<TakeQuiz />} />
         <Route path="assignments/:assignmentId/review/:submissionId" element={<QuizReviewPage />} />
+        <Route path="profile/:userId" element={<PublicProfile />} />
       </Route>
 
       <Route
@@ -171,6 +174,7 @@ function RoutesInner() {
           <Route path="attendance" element={<ChildAttendance />} />
         </Route>
         <Route path="profile" element={<UserProfile />} />
+        <Route path="profile/:userId" element={<PublicProfile />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

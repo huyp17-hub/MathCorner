@@ -46,7 +46,7 @@ export const QUESTION_KIND_LABELS: Record<QuestionKind, string> = {
 }
 
 /** Các cột đọc được của profiles. Lưu ý: DB thật KHÔNG có cột email (email ở auth.users). */
-export const PROFILE_COLUMNS = 'id, full_name, role, student_code, phone, avatar_url, date_of_birth, created_at'
+export const PROFILE_COLUMNS = 'id, full_name, role, student_code, phone, avatar_url, date_of_birth, note, created_at'
 
 export interface Profile {
   id: string
@@ -56,6 +56,7 @@ export interface Profile {
   phone: string | null
   avatar_url: string | null
   date_of_birth: string | null
+  note: string | null
   created_at: string
 }
 

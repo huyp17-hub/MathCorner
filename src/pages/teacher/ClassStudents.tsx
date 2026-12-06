@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { Link } from 'react-router'
 import { AddStudentsDialog } from '../../components/classes/AddStudentsDialog'
 import { EditStudentDialog } from '../../components/classes/EditStudentDialog'
 import { ConfirmDialog, Modal } from '../../components/Modal'
@@ -181,7 +182,7 @@ function StudentsSection({
             <li key={s.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
               <span className="hidden w-8 shrink-0 text-sm text-muted-warm/60 tabular-nums sm:block">{i + 1}</span>
               <div className="min-w-0 flex-1">
-                <p className="font-medium [overflow-wrap:anywhere] text-ink">{s.full_name}</p>
+                <Link to={`/teacher/profile/${s.id}`} className="font-medium [overflow-wrap:anywhere] text-ink hover:text-coral-dark hover:underline">{s.full_name}</Link>
                 <p className="text-sm [overflow-wrap:anywhere] text-muted-warm">
                   {s.student_code && <span>{s.student_code} · </span>}
                   <span className={isManagedAccount(s.email) ? 'font-mono' : ''}>{displayAccount(s.email)}</span>

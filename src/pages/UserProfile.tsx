@@ -1,9 +1,9 @@
-import { ArrowLeft, Camera, LogOut, Pencil, User } from 'lucide-react'
+import { ArrowLeft, Camera, LogOut, MessageCircle, Pencil, User } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Input, Field, Alert } from '../components/ui'
 import { useAuth } from '../hooks/useAuth'
-import { getAvatarPublicUrl, updateProfile, uploadAvatar } from '../lib/api/profile'
+import { getAvatarPublicUrl, updateNote, updateProfile, uploadAvatar } from '../lib/api/profile'
 import { cn } from '../lib/cn'
 import { toFriendlyError } from '../lib/errors'
 import { ROLE_LABELS, type Role } from '../lib/types'
@@ -153,6 +153,8 @@ export default function UserProfile() {
           />
         </div>
         {uploading && <p className="text-sm text-muted-warm">Đang tải ảnh lên...</p>}
+
+        <NoteEditor currentNote={profile.note} onSaved={refreshProfile} />
       </div>
 
       <div className="rounded-[2rem] border border-border bg-white p-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,.05)]">
@@ -229,6 +231,58 @@ export default function UserProfile() {
         <LogOut className="size-4" strokeWidth={1.75} />
         Đăng xuất
       </Button>
+    </div>
+  )
+}
+
+function NoteEditor({ currentNote, onSaved }: { currentNote: string | null; onSaved: () => Promise<void> }) {
+  const [editing, setEditing] = useState(false)
+  const [note, setNote] = useState(currentNote ?? '')
+  const [saving, setSaving] = useState(false)
+
+  async function handleSave() {
+    setSaving(true)
+    try {
+      await updateNote(note.trim() || null)
+      await onSaved()
+      setEditing(false)
+    } catch {
+      // silent
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (!editing) {
+    return (
+      <button
+        onClick={() => { setNote(currentNote ?? ''); setEditing(true) }}
+        className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-border-warm bg-white px-3 py-1.5 text-xs font-medium text-muted-warm shadow-sm hover:bg-kem/50 hover:text-ink"
+      >
+        <MessageCircle className="size-3.5" strokeWidth={1.75} />
+        {currentNote || 'Thêm ghi chú...'}
+      </button>
+    )
+  }
+
+  return (
+    <div className="mt-1 flex items-center gap-2">
+      <input
+        type="text"
+        maxLength={60}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Viết ghi chú ngắn..."
+        autoFocus
+        className="w-48 rounded-full border border-border-warm bg-white px-3 py-1.5 text-xs text-ink placeholder:text-muted-warm/50 focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/30"
+        onKeyDown={(e) => { if (e.key === 'Enter') handleSave() }}
+      />
+      <Button onClick={handleSave} loading={saving} className="!h-7 !px-3 !text-xs">
+        Lưu
+      </Button>
+      <button onClick={() => setEditing(false)} className="text-xs text-muted-warm hover:text-ink">
+        Huỷ
+      </button>
     </div>
   )
 }

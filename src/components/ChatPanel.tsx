@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { cn } from '../lib/cn'
 import {
   deleteMessage,
@@ -280,9 +281,15 @@ export function ChatPanel({ classId, userId, userRole }: ChatPanelProps) {
                         )}
                       >
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold">
-                            {msg.sender?.full_name ?? 'Ẩn danh'}
-                          </span>
+                          {!isMine && msg.sender_id ? (
+                            <Link to={`/${userRole}/profile/${msg.sender_id}`} className="text-xs font-bold hover:text-coral-dark hover:underline">
+                              {msg.sender?.full_name ?? 'Ẩn danh'}
+                            </Link>
+                          ) : (
+                            <span className="text-xs font-bold">
+                              {msg.sender?.full_name ?? 'Ẩn danh'}
+                            </span>
+                          )}
                           {isTeacher && (
                             <span className="rounded-full bg-sage px-1.5 py-0.5 text-[10px] font-bold leading-none text-ink">
                               GV
