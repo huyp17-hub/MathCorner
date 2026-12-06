@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Be Vietnam Pro: 400 (body), 500, 600, 700 (headings), 800 (logo) — Vietnamese subset */
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-800.css";
+/* Latin subset for numbers / code */
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/latin-800.css";
+/* Patrick Hand — handwriting accent (Vietnamese subset) */
+@import "@fontsource/patrick-hand/vietnamese-400.css";
+@import "@fontsource/patrick-hand/latin-400.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source not "../.claude";
+@source not "../supabase";
+
+/* ───── Design tokens: "Little Math Corner" ───── */
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Patrick Hand", cursive;
+
+  /* Role accent colors */
+  --color-peach: #FFF1EC;
+  --color-sage: #E8EFE8;
+  --color-lavender: #EFEDF4;
+
+  /* Coral primary */
+  --color-coral: #FF8F85;
+  --color-coral-soft: #FFB7B2;
+  --color-coral-mist: #FFE4E1;
+  --color-coral-dark: #E8655A;
+
+  /* Status colors — background */
+  --color-status-success-bg: #E3F4EA;
+  --color-status-warning-bg: #FFF3D6;
+  --color-status-danger-bg: #FDE7E4;
+  --color-status-info-bg: #E3F0FA;
+  --color-status-neutral-bg: #F1F0EC;
+
+  /* Status colors — text */
+  --color-status-success: #1F6F4A;
+  --color-status-warning: #8A5A00;
+  --color-status-danger: #B3261E;
+  --color-status-info: #1E5A8C;
+  --color-status-neutral: #57534E;
+
+  /* Semantic */
+  --color-kem: #FDFCF8;
+  --color-border-warm: #E7E5E4;
+  --color-border-soft: #EFE9E0;
+  --color-muted-warm: #6B625C;
+  --color-ink: #292524;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--color-kem);
+  --color-foreground: var(--color-ink);
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-ink);
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-coral);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: #F5F0EB;
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: #F5F0EB;
+  --color-muted-foreground: var(--color-muted-warm);
+  --color-accent: var(--color-coral-mist);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: #B3261E;
+  --color-border: var(--color-border-warm);
+  --color-input: var(--color-border-warm);
+  --color-ring: var(--color-coral-dark);
+
+  --color-chart-1: var(--color-coral);
+  --color-chart-2: var(--color-sage);
+  --color-chart-3: #2F6FA8;
+  --color-chart-4: var(--color-lavender);
+  --color-chart-5: var(--color-status-warning);
+
+  --radius: 0.75rem;
+
+  --color-sidebar: var(--color-kem);
+  --color-sidebar-foreground: var(--color-ink);
+  --color-sidebar-primary: var(--color-coral);
+  --color-sidebar-primary-foreground: var(--color-ink);
+  --color-sidebar-accent: var(--color-coral-mist);
+  --color-sidebar-accent-foreground: var(--color-ink);
+  --color-sidebar-border: var(--color-border-soft);
+  --color-sidebar-ring: var(--color-coral-dark);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-kem);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Focus ring — coral dark for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-coral-dark);
+  outline-offset: 2px;
+}
+
+/* Tabular nums for stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

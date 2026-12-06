@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Dashboard học sinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c1a33; --ink-2:#48587a; --ink-3:#8a96b3;
+    --blue:#2f6bff; --blue-deep:#1e3a8a; --blue-soft:#e8efff;
+    --coral:#ff7a1a; --coral-soft:#fff0e4;
+    --green:#15b37a; --green-soft:#e3f7ee;
+    --amber:#f6a609; --amber-soft:#fff4de;
+    --bg:#eef2fa; --surface:#ffffff; --line:#e4e9f3;
+    --r:20px; --r-lg:26px;
+    --sh:0 18px 40px -22px rgba(16,34,74,.30);
+    --sh-sm:0 8px 20px -14px rgba(16,34,74,.35);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;font-feature-settings:"ss01";}
+  .num{font-variant-numeric:tabular-nums}
+  .shell{max-width:540px;margin:0 auto;padding:0 18px 120px;position:relative;overflow:hidden}
+  .shell:before{content:"";position:absolute;inset:0 0 auto;height:360px;z-index:-1;
+    background:radial-gradient(520px 320px at 120% -20%,#dbe6ff 0,transparent 60%),
+      radial-gradient(420px 260px at -20% -10%,#ffe7d2 0,transparent 55%)}
+
+  /* ---- top bar ---- */
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 8px}
+  .me{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:14px;background:conic-gradient(from 150deg,#2f6bff,#7aa2ff,#2f6bff);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:var(--sh-sm);position:relative}
+  .avatar:after{content:"";position:absolute;inset:3px;border-radius:11px;background:linear-gradient(135deg,#3b74ff,#1e3a8a);z-index:0}
+  .avatar span{position:relative;z-index:1}
+  .me b{font-size:15px;font-weight:800;display:block;line-height:1.15}
+  .me small{color:var(--ink-3);font-weight:600;font-size:12.5px}
+  .bell{width:42px;height:42px;border-radius:13px;background:var(--surface);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:18px;box-shadow:var(--sh-sm);position:relative}
+  .bell:after{content:"";position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--coral);border:2px solid #fff}
+
+  /* ---- HERO: vòng mục tiêu ---- */
+  .hero{margin-top:10px;border-radius:var(--r-lg);padding:24px 22px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(145deg,#1e3a8a 0%,#2f6bff 58%,#4d82ff 100%);box-shadow:var(--sh)}
+  .hero:before{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-80px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,122,26,.45),transparent 65%)}
+  .hero:after{content:"";position:absolute;inset:0;background:
+    radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 40% 80%,rgba(255,255,255,.35),transparent);opacity:.5}
+  .hero .in{position:relative;z-index:2;display:flex;align-items:center;gap:20px}
+  .hi{font-size:13px;font-weight:600;opacity:.85;margin:0 0 2px}
+  .hero h1{margin:0 0 10px;font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+  .wave{display:inline-block;transform-origin:70% 70%}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+  .pill .flame{display:inline-block}
+  /* ring */
+  .ring{--p:0;width:112px;height:112px;flex-shrink:0;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .trk{stroke:rgba(255,255,255,.22)}
+  .ring .prg{stroke:url(#g1);stroke-linecap:round;transition:stroke-dashoffset 1.4s var(--ease)}
+  .ring .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .lab b{font-size:26px;font-weight:800;line-height:1}
+  .ring .lab small{font-size:11px;opacity:.85;font-weight:600;margin-top:2px}
+
+  /* ---- section frame ---- */
+  section{margin-top:34px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 16px}
+  .head h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
+  .head .link{font-size:13px;color:var(--blue);font-weight:700;text-decoration:none}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---- HÀNH TRÌNH: path + node ---- */
+  .path{position:relative;padding-left:46px}
+  .path:before{content:"";position:absolute;left:21px;top:8px;bottom:26px;width:3px;border-radius:3px;
+    background:linear-gradient(var(--green) 0 36%,var(--coral) 36% 62%,var(--line) 62% 100%)}
+  .node{position:relative;margin-bottom:16px}
+  .dot{position:absolute;left:-46px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:#fff;box-shadow:var(--sh-sm);border:3px solid var(--bg)}
+  .dot.done{background:var(--green)}
+  .dot.now{background:var(--coral)}
+  .dot.now:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--coral);opacity:.5;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+  .dot.lock{background:#c3cce0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+  .node.now .card{border-color:#ffd9b8;box-shadow:0 14px 30px -20px rgba(255,122,26,.7)}
+  .node.lock .card{opacity:.62}
+  .emoji{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+  .e-blue{background:var(--blue-soft)}.e-green{background:var(--green-soft)}.e-amber{background:var(--amber-soft)}.e-coral{background:var(--coral-soft)}
+  .card .b{flex:1;min-width:0}
+  .card h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.3}
+  .card .sub{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .card .sub span{font-size:12.5px;color:var(--ink-3);font-weight:600}
+  .chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .chip.soon{background:var(--amber-soft);color:#b45309}
+  .chip.done{background:var(--green-soft);color:#0f7a54}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:14px;color:#fff;background:var(--coral);
+    padding:11px 17px;border-radius:14px;box-shadow:0 5px 0 #d85f05;transition:transform .07s,box-shadow .07s;flex-shrink:0}
+  .btn:active{transform:translateY(5px);box-shadow:0 0 0 #d85f05}
+  .score-pts{font-size:22px;font-weight:800;color:var(--green);flex-shrink:0}
+
+  /* ---- stats strip ---- */
+  .strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm);
+    display:flex;overflow:hidden}
+  .strip .cell{flex:1;padding:16px 10px;text-align:center;position:relative}
+  .strip .cell+.cell:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--line)}
+  .strip .ic{font-size:18px}
+  .strip .v{font-size:22px;font-weight:800;margin-top:4px;line-height:1}
+  .strip .k{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:4px}
+
+  /* ---- scores: snap ngang ---- */
+  .rail{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .sc{scroll-snap-align:start;flex-shrink:0;width:160px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px;box-shadow:var(--sh-sm)}
+  .sring{--p:0;--c:var(--green);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;
+    background:conic-gradient(var(--c) calc(var(--p)*1%),#eef1f6 0);margin-bottom:12px}
+  .sring span{width:37px;height:37px;background:#fff;border-radius:50%;display:grid;place-items:center}
+  .sc b{font-size:14px;font-weight:700;display:block;line-height:1.25}
+  .sc small{color:var(--ink-3);font-weight:500;font-size:12px}
+
+  /* ---- badges ---- */
+  .rail .bd{width:116px;text-align:center;padding:18px 10px}
+  .medal{width:58px;height:58px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;font-size:27px;
+    background:radial-gradient(circle at 32% 26%,#fff6de,transparent 60%),linear-gradient(135deg,#ffd983,#f6a609);box-shadow:var(--sh-sm);
+    transform:rotate(-4deg)}
+  .bd.lock .medal{background:#eef1f8;filter:grayscale(1);opacity:.6;transform:none}
+  .bd b{font-size:13px;font-weight:700}.bd small{display:block;color:var(--ink-3);font-size:11px;margin-top:2px}
+
+  /* ---- bottom nav ---- */
+  .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(520px,calc(100% - 28px));
+    background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;
+    display:flex;justify-content:space-around;padding:9px 6px;box-shadow:var(--sh)}
+  .nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-3);text-decoration:none;font-size:11px;font-weight:700;padding:5px 0;border-radius:14px}
+  .nav a .ic{font-size:19px}
+  .nav a.on{color:var(--blue)}
+  .nav a.on .ic{transform:translateY(-1px)}
+
+  .note{padding:9px 14px;font-size:12px;color:#8a5a12;background:#fff7e9;border:1px dashed #f3c879;border-radius:12px;margin-top:14px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <!-- top bar -->
+    <div class="bar">
+      <div class="me">
+        <div class="avatar"><span>M</span></div>
+        <div><b>Minh Nguyễn</b><small>Lớp 10A</small></div>
+      </div>
+      <div class="bell">🔔</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="in">
+        <div class="ring" id="goalRing">
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+            <circle class="trk" cx="56" cy="56" r="48" fill="none" stroke-width="11"/>
+            <circle class="prg" id="prg" cx="56" cy="56" r="48" fill="none" stroke-width="11"
+              stroke-dasharray="301.6" stroke-dashoffset="301.6"/>
+          </svg>
+          <div class="lab"><b class="num" id="goalNum">0/3</b><small>mục tiêu</small></div>
+        </div>
+        <div>
+          <p class="hi">Thứ Hai, 24/11</p>
+          <h1>Chào Minh <span class="wave">👋</span></h1>
+          <span class="pill"><span class="flame">🔥</span> <span class="num" id="streak">0</span> ngày liên tục</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HÀNH TRÌNH HÔM NAY -->
+    <section>
+      <div class="head"><h2>Hành trình hôm nay</h2><a class="link">Lịch</a></div>
+      <div class="path">
+        <div class="node done rv">
+          <div class="dot done">✓</div>
+          <div class="card">
+            <div class="emoji e-green">📘</div>
+            <div class="b"><h3>Khởi động từ vựng</h3>
+              <div class="sub"><span>Tiếng Anh</span><span class="chip done">Hoàn thành</span></div></div>
+            <div class="score-pts num">+20</div>
+          </div>
+        </div>
+
+        <div class="node now rv">
+          <div class="dot now">2</div>
+          <div class="card">
+            <div class="emoji e-coral">🧮</div>
+            <div class="b"><h3>Kiểm tra Hàm số bậc hai</h3>
+              <div class="sub"><span>Toán 10 · 15 câu</span><span class="chip soon">⏰ Còn 3 giờ</span></div></div>
+            <button class="btn">Làm</button>
+          </div>
+        </div>
+
+        <div class="node lock rv">
+          <div class="dot lock">🔒</div>
+          <div class="card">
+            <div class="emoji e-blue">🧪</div>
+            <div class="b"><h3>Phản ứng oxi hoá</h3>
+              <div class="sub"><span>Hoá 10 · Mở sau 15:00</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS strip -->
+    <section>
+      <div class="head"><h2>Tiến bộ của bạn</h2></div>
+      <div class="strip rv">
+        <div class="cell"><div class="ic">📈</div><div class="v num">8.6</div><div class="k">Điểm TB</div></div>
+        <div class="cell"><div class="ic">⭐</div><div class="v num">1.240</div><div class="k">Điểm XP</div></div>
+        <div class="cell"><div class="ic">✅</div><div class="v num">96%</div><div class="k">Chuyên cần</div></div>
+      </div>
+    </section>
+
+    <!-- SCORES rail -->
+    <section>
+      <div class="head"><h2>Điểm gần đây</h2><a class="link">Tất cả</a></div>
+      <div class="rail rv">
+        <div class="sc"><div class="sring" style="--p:92;--c:var(--green)"><span>9.2</span></div><b>Ôn tập Chương 1</b><small>Toán 10 · 20/11</small></div>
+        <div class="sc"><div class="sring" style="--p:78;--c:var(--blue)"><span>7.8</span></div><b>15 phút Hoá học</b><small>Hoá 10 · 18/11</small></div>
+        <div class="sc"><div class="sring" style="--p:65;--c:var(--coral)"><span>6.5</span></div><b>Bài tập Vật lý</b><small>Lý 10 · 16/11</small></div>
+      </div>
+    </section>
+
+    <!-- BADGES rail -->
+    <section>
+      <div class="head"><h2>Huy hiệu</h2><a class="link">Bộ sưu tập</a></div>
+      <div class="rail rv">
+        <div class="sc bd"><div class="medal">🔥</div><b>Chăm chỉ</b><small>Chuỗi 7 ngày</small></div>
+        <div class="sc bd"><div class="medal">💯</div><b>Điểm 10</b><small>Đạt 10/10</small></div>
+        <div class="sc bd"><div class="medal">⚡</div><b>Nhanh tay</b><small>Nộp sớm 5 bài</small></div>
+        <div class="sc bd lock"><div class="medal">🏆</div><b>Quán quân</b><small>Chưa mở</small></div>
+      </div>
+    </section>
+
+    <div class="note">🔖 Mockup tĩnh để duyệt phong cách — chưa phải app thật.</div>
+  </div>
+
+  <!-- bottom nav -->
+  <nav class="nav">
+    <a class="on"><span class="ic">🏠</span>Trang chủ</a>
+    <a><span class="ic">📚</span>Bài tập</a>
+    <a><span class="ic">🗓️</span>Điểm danh</a>
+    <a><span class="ic">🏅</span>Thành tích</a>
+    <a><span class="ic">👤</span>Hồ sơ</a>
+  </nav>
+
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // reveal on scroll
+    const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),
+      {threshold:.18,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+    // orchestrated load: ring fill + count up
+    function countUp(el,to,ms,fmt){const t0=performance.now();const from=0;
+      (function step(t){const p=Math.min(1,(t-t0)/ms);const v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+        el.textContent=fmt?fmt(v):v; if(p<1)requestAnimationFrame(step);})(t0);}
+    window.addEventListener('load',()=>{
+      const prg=document.getElementById('prg'); // 2/3 of circle
+      const C=301.6, frac=2/3;
+      if(reduce){prg.style.transition='none';prg.style.strokeDashoffset=C*(1-frac);
+        document.getElementById('goalNum').textContent='2/3';document.getElementById('streak').textContent='7';return;}
+      requestAnimationFrame(()=>{prg.style.strokeDashoffset=C*(1-frac)});
+      countUp(document.getElementById('streak'),7,1100);
+      const gn=document.getElementById('goalNum');let shown=0;
+      const gi=setInterval(()=>{shown++;gn.textContent=shown+'/3';if(shown>=2)clearInterval(gi)},420);
+    });
+  </script>
+</body>
+</html>
