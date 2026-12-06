@@ -12,16 +12,18 @@ import {
   ListChecks,
   MessageCircle,
   Trophy,
+  Users,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
+import { AvatarWithNote } from '../../components/AvatarWithNote'
 import { ChatPanel } from '../../components/ChatPanel'
 import { EmptyState, ErrorState, LoadingBlock, Skeleton } from '../../components/StateViews'
 import { useAuth } from '../../hooks/useAuth'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { listMyClassAssignments, type StudentAssignmentRow } from '../../lib/api/assignments'
 import { listMyClassAttendance, type MyAttendanceRecord } from '../../lib/api/attendance'
-import { getClass } from '../../lib/api/classes'
+import { getClass, listClassStudents } from '../../lib/api/classes'
 import { listClassLessons, getLessonFileSignedUrl, type LessonWithFiles } from '../../lib/api/lessons'
 import { cn } from '../../lib/cn'
 import { formatDate } from '../../lib/date'
@@ -31,7 +33,7 @@ import {
 } from '../../lib/types'
 import type { LessonFile } from '../../lib/types'
 
-type Tab = 'assignments' | 'lessons' | 'chat' | 'attendance' | 'grades'
+type Tab = 'assignments' | 'lessons' | 'chat' | 'attendance' | 'grades' | 'members'
 
 const STATUS_TONE: Record<string, { bg: string; text: string }> = {
   present: { bg: 'bg-status-success-bg', text: 'text-status-success' },
@@ -85,6 +87,7 @@ export default function StudentClassDetail() {
     { id: 'chat', label: 'Nhắn tin', icon: MessageCircle },
     { id: 'attendance', label: 'Điểm danh', icon: CalendarCheck },
     { id: 'grades', label: 'Điểm', icon: Trophy },
+    { id: 'members', label: 'Thành viên', icon: Users },
   ]
 
   return (
@@ -128,6 +131,7 @@ export default function StudentClassDetail() {
         {tab === 'chat' && <ChatPanel classId={classId} userId={user.id} userRole="student" />}
         {tab === 'attendance' && <AttendanceTab classId={classId} studentId={user.id} />}
         {tab === 'grades' && <GradesTab classId={classId} studentId={user.id} />}
+        {tab === 'members' && <MembersTab classId={classId} />}
       </div>
     </div>
   )
@@ -535,5 +539,42 @@ function GradesTab({ classId, studentId }: { classId: string; studentId: string 
         </div>
       )}
     </div>
+  )
+}
+
+/* ───── Tab Thành viên ───── */
+
+function MembersTab({ classId }: { classId: string }) {
+  const loader = useCallback(() => listClassStudents(classId), [classId])
+  const { data: students, error, loading } = useAsyncData(loader)
+
+  if (loading) return <Skeleton className="h-40" />
+  if (error) return <ErrorState message={error} />
+  if (!students || students.length === 0) return <EmptyState title="Chưa có thành viên nào" />
+
+  return (
+    <ul className="divide-y divide-border-soft overflow-hidden rounded-[2rem] border border-border-warm bg-white shadow-[0_4px_20px_-2px_rgba(0,0,0,.05)]">
+      {students.map((s) => (
+        <li key={s.id}>
+          <Link
+            to={`/student/profile/${s.id}`}
+            className="flex items-center gap-3 px-4 py-3 hover:bg-kem/30"
+          >
+            <AvatarWithNote
+              avatarUrl={s.avatar_url}
+              fullName={s.full_name}
+              role="student"
+              note={s.note}
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-medium text-ink">{s.full_name}</p>
+              {s.student_code && (
+                <p className="text-xs text-muted-warm">{s.student_code}</p>
+              )}
+            </div>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
