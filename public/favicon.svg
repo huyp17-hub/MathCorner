@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <title>Little Math Corner</title>
-  <!-- Rounded square background -->
-  <rect x="8" y="8" width="80" height="80" rx="18" fill="#FF8F85"/>
-  <!-- Folded corner -->
-  <path d="M68 8V24A8 8 0 0 0 76 32H88L68 8Z" fill="#FFD9D4"/>
-  <!-- Math symbols: π -->
-  <text x="48" y="62" text-anchor="middle" font-family="serif" font-weight="bold" font-size="42" fill="#FFFFFF" opacity="0.95">π</text>
-  <!-- Small decorative dot -->
-  <circle cx="28" cy="72" r="6" fill="#FFFFFF" opacity="0.5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 6 58 58"><title>Little Math Corner</title><g fill="none" stroke="#F0746A" stroke-width="12" stroke-linecap="round"><path d="M21 30V56M43 30V48Q43 56 51 56"/></g><rect x="4" y="8" width="56" height="30" rx="15" fill="#F0746A"/><g fill="#4A1512"><circle cx="22" cy="21" r="4.4"/><circle cx="42" cy="21" r="4.4"/></g><path d="M26 28Q32 34 38 28" fill="none" stroke="#4A1512" stroke-width="3.6" stroke-linecap="round"/></svg>

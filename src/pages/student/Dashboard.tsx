@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Flame } from 'lucide-react'
 import { KhoiDauTrang } from '../../components/KhoiDauTrang'
 import { OSoLieu } from '../../components/OSoLieu'
+import { KhungChaoTet } from '../../components/tet/KhungChaoTet'
 import { TabVienThuoc } from '../../components/TabVienThuoc'
 import { TheBaiTap } from '../../components/TheBaiTap'
 import { EmptyState, ErrorState, LoadingBlock, Skeleton } from '../../components/StateViews'
@@ -67,7 +68,7 @@ function WeekStrip({ days }: { days: WeekDay[] }) {
             key={d.date}
             className={cn(
               'flex flex-col items-center rounded-2xl py-2.5 transition-colors',
-              d.isToday ? 'bg-coral-mist' : 'bg-secondary',
+              d.isToday ? 'tet-noi bg-coral-mist' : 'bg-secondary',
             )}
           >
             <span className={cn('text-xs font-semibold', d.isToday ? 'text-coral-dark' : 'text-muted-warm')}>
@@ -136,6 +137,7 @@ export default function StudentDashboard() {
     return (
       <>
         <KhoiDauTrang handwriting={greeting.text} handwritingIcon={greeting.icon} title={displayName} />
+        <KhungChaoTet />
         <LoadingBlock label="Đang tải dữ liệu…">
           <div className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="space-y-4">
@@ -156,7 +158,10 @@ export default function StudentDashboard() {
     return (
       <>
         <KhoiDauTrang handwriting={greeting.text} handwritingIcon={greeting.icon} title={displayName} />
-        <ErrorState message={error} onRetry={reload} />
+        <KhungChaoTet />
+        <div className="mt-8">
+          <ErrorState message={error} onRetry={reload} />
+        </div>
       </>
     )
   }
@@ -215,6 +220,7 @@ export default function StudentDashboard() {
           </Link>
         }
       />
+      <KhungChaoTet />
 
       <div className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* ——— Cột chính ——— */}

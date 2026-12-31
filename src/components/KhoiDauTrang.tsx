@@ -12,7 +12,7 @@ interface KhoiDauTrangProps {
 export function KhoiDauTrang({ handwriting, handwritingIcon, title, summary, badge, actions }: KhoiDauTrangProps) {
   return (
     <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0">
+      <div className="min-w-0" data-chao>
         {handwriting && (
           <p className="font-hand text-lg text-coral-dark">
             {handwritingIcon && <span className="mr-1">{handwritingIcon}</span>}
@@ -26,7 +26,7 @@ export function KhoiDauTrang({ handwriting, handwritingIcon, title, summary, bad
           <p className="mt-1 text-sm text-muted-warm sm:text-base">{summary}</p>
         )}
       </div>
-      <div className="mt-3 flex shrink-0 items-center gap-3 sm:mt-0">
+      <div className="mt-3 flex shrink-0 items-center gap-3 sm:mt-0" data-chao-nut>
         {badge}
         {actions}
       </div>

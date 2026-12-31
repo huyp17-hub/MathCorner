@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
+import { useGiaoDienTet } from '../hooks/useGiaoDienTet'
 import { getAvatarPublicUrl } from '../lib/api/profile'
 import { displayAccount, isManagedAccount } from '../lib/auth'
 import { cn } from '../lib/cn'
@@ -9,6 +10,9 @@ import { isDemoMode } from '../lib/supabase'
 import { DemoBanner } from './Demo'
 import { NenTrangTri } from './NenTrangTri'
 import { DaiDauTrang } from './DaiDauTrang'
+import { Logo } from './Logo'
+import { BIEU_TUONG_TET } from './tet/BieuTuongTet'
+import { TrangTriTet } from './tet/TrangTriTet'
 import { ProfileEditDialog } from './ProfileEditDialog'
 import { SectionSpinner } from './ui'
 import {
@@ -27,24 +31,25 @@ interface NavItem {
   to: string
   label: string
   icon: ReactNode
+  iconTet: ReactNode
   end?: boolean
 }
 
 const NAV_ITEMS: Record<Role, NavItem[]> = {
   teacher: [
-    { to: '/teacher', label: 'Tổng quan', icon: <Home className="size-5" />, end: true },
-    { to: '/teacher/classes', label: 'Lớp học', icon: <GraduationCap className="size-5" /> },
+    { to: '/teacher', label: 'Tổng quan', icon: <Home className="size-5" />, iconTet: BIEU_TUONG_TET.nha, end: true },
+    { to: '/teacher/classes', label: 'Lớp học', icon: <GraduationCap className="size-5" />, iconTet: BIEU_TUONG_TET.den },
   ],
   student: [
-    { to: '/student', label: 'Tổng quan', icon: <Home className="size-5" />, end: true },
-    { to: '/student/assignments', label: 'Bài tập', icon: <BookOpen className="size-5" /> },
-    { to: '/student/attendance', label: 'Điểm danh', icon: <ClipboardCheck className="size-5" /> },
-    { to: '/student/classes', label: 'Lớp của em', icon: <GraduationCap className="size-5" /> },
+    { to: '/student', label: 'Tổng quan', icon: <Home className="size-5" />, iconTet: BIEU_TUONG_TET.nha, end: true },
+    { to: '/student/assignments', label: 'Bài tập', icon: <BookOpen className="size-5" />, iconTet: BIEU_TUONG_TET.bai },
+    { to: '/student/attendance', label: 'Điểm danh', icon: <ClipboardCheck className="size-5" />, iconTet: BIEU_TUONG_TET.lich },
+    { to: '/student/classes', label: 'Lớp của em', icon: <GraduationCap className="size-5" />, iconTet: BIEU_TUONG_TET.den },
   ],
   parent: [
-    { to: '/parent', label: 'Tổng quan', icon: <Home className="size-5" />, end: true },
-    { to: '/parent/assignments', label: 'Bài tập', icon: <BookOpen className="size-5" /> },
-    { to: '/parent/attendance', label: 'Điểm danh', icon: <ClipboardCheck className="size-5" /> },
+    { to: '/parent', label: 'Tổng quan', icon: <Home className="size-5" />, iconTet: BIEU_TUONG_TET.nha, end: true },
+    { to: '/parent/assignments', label: 'Bài tập', icon: <BookOpen className="size-5" />, iconTet: BIEU_TUONG_TET.bai },
+    { to: '/parent/attendance', label: 'Điểm danh', icon: <ClipboardCheck className="size-5" />, iconTet: BIEU_TUONG_TET.lich },
   ],
 }
 
@@ -93,7 +98,7 @@ function useAvatarSrc() {
   return user?.user_metadata?.avatar_url ?? null
 }
 
-function UserMenu({ role }: { role: Role }) {
+function UserMenu({ role, tet }: { role: Role; tet: boolean }) {
   const { displayName, user, signOut } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -135,19 +140,19 @@ function UserMenu({ role }: { role: Role }) {
           onClick={() => setOpen((v) => !v)}
           className={cn(
             'flex items-center gap-2 rounded-full p-1 pr-2 transition-colors',
-            'hover:bg-secondary',
-            open && 'bg-secondary',
+            tet ? 'hover:bg-[#B12F2A]' : 'hover:bg-secondary',
+            open && (tet ? 'bg-[#B12F2A]' : 'bg-secondary'),
           )}
           aria-expanded={open}
           aria-haspopup="true"
           aria-label="Menu tài khoản"
         >
           <Avatar name={displayName} role={role} src={avatarSrc} />
-          <ChevronDown className={cn('size-4 text-muted-warm transition-transform', open && 'rotate-180')} />
+          <ChevronDown className={cn('size-4 transition-transform', tet ? 'text-[#FFE3CF]' : 'text-muted-warm', open && 'rotate-180')} />
         </button>
 
         {open && (
-          <div className="absolute right-0 top-full mt-2 w-64 origin-top-right animate-in fade-in slide-in-from-top-2 rounded-2xl border border-border-warm bg-white p-1 shadow-lg">
+          <div className="absolute right-0 top-full mt-2 w-64 z-10 origin-top-right animate-in fade-in slide-in-from-top-2 rounded-2xl border border-border-warm bg-white p-1 shadow-lg">
             <div className="px-3 py-3">
               <div className="flex items-center gap-3">
                 <Avatar name={displayName} role={role} src={avatarSrc} size={10} />
@@ -200,22 +205,37 @@ function UserMenu({ role }: { role: Role }) {
 
 export function AppLayout({ role }: { role: Role }) {
   const items = NAV_ITEMS[role]
+  const { pathname } = useLocation()
+  // Trang làm bài giữ giao diện thường để học sinh tập trung
+  const tet = useGiaoDienTet(pathname.includes('/quiz/'))
+  const trangChu = pathname.replace(/\/$/, '') === `/${role}`
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
-      <NenTrangTri kieu="hong" />
-      <DaiDauTrang role={role} />
+    <div className={cn('relative flex min-h-dvh flex-col', tet && trangChu && 'tet-nha')}>
+      {tet ? (
+        <NenTrangTri kieu="tron" />
+      ) : (
+        <>
+          <NenTrangTri kieu="hong" />
+          <DaiDauTrang role={role} />
+        </>
+      )}
 
       {isDemoMode && <DemoBanner />}
 
       {/* ── Desktop header ── */}
-      <header className="sticky top-0 z-20 border-b border-border-soft bg-[rgba(253,252,248,.85)] backdrop-blur-lg">
+      <header
+        className={cn(
+          'sticky top-0 z-20',
+          tet ? 'tet-header' : 'border-b border-border-soft bg-[rgba(253,252,248,.85)] backdrop-blur-lg',
+        )}
+      >
         <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-6 px-6 lg:px-8">
-          <Link to={`/${role}`} className="flex items-center gap-2.5 font-bold text-ink">
-            <span className="grid size-8 place-items-center rounded-xl bg-coral text-sm font-bold text-ink">
-              π
+          <Link to={`/${role}`} className={cn('flex shrink-0 items-center gap-2.5 font-extrabold', !tet && 'text-ink')} aria-label="Little Math Corner">
+            <Logo tet={tet} className="size-9" />
+            <span className="hidden text-base sm:inline">
+              Little Math <span className={tet ? 'text-[#F7C948]' : 'text-[#C9473C]'}>Corner</span>
             </span>
-            <span className="hidden text-base sm:inline">Little Math Corner</span>
           </Link>
 
           {/* Desktop nav — pill items */}
@@ -228,27 +248,37 @@ export function AppLayout({ role }: { role: Role }) {
                 className={({ isActive }) =>
                   cn(
                     'flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                    isActive ? ACTIVE_BG[role] : 'text-muted-warm hover:bg-secondary hover:text-ink',
+                    tet
+                      ? cn('tet-muc', isActive && 'active')
+                      : isActive ? ACTIVE_BG[role] : 'text-muted-warm hover:bg-secondary hover:text-ink',
                   )
                 }
               >
-                {item.icon}
+                {tet ? item.iconTet : item.icon}
                 {item.label}
               </NavLink>
             ))}
           </nav>
 
-          {/* Desktop: user menu */}
-          <div className="ml-auto hidden md:block">
-            <UserMenu role={role} />
-          </div>
+          {tet && (
+            <p className="tet-chuc hidden items-center gap-2 min-[1181px]:flex">
+              <img src="/tet/hoa-mai.svg" alt="" className="size-5" />
+              Chúc mừng năm mới
+            </p>
+          )}
 
-          {/* Mobile: user menu */}
-          <div className="ml-auto md:hidden">
-            <UserMenu role={role} />
+          <div className="ml-auto">
+            <UserMenu role={role} tet={tet} />
           </div>
         </div>
       </header>
+
+      {/* Khung cao 0 để phần trang trí luôn bắt đầu ngay dưới header */}
+      {tet && trangChu && (
+        <div className="relative">
+          <TrangTriTet className={role === 'student' ? '' : 'ngan'} />
+        </div>
+      )}
 
       {/* ── Main content ── */}
       <main className="relative z-[1] mx-auto w-full max-w-[1200px] flex-1 px-6 pt-10 pb-24 md:pb-16 lg:px-8">
@@ -262,7 +292,7 @@ export function AppLayout({ role }: { role: Role }) {
         className="fixed inset-x-0 bottom-0 z-30 flex justify-center pb-3 pt-1 md:hidden"
         aria-label="Menu chính"
       >
-        <div className="flex gap-1 rounded-full bg-white/70 p-1.5 shadow-lg backdrop-blur-xl">
+        <div className={cn('flex gap-1 rounded-full p-1.5 shadow-lg', tet ? 'bg-[#FFFAF2]' : 'bg-white/70 backdrop-blur-xl')}>
           {items.map((item) => (
             <NavLink
               key={item.to}
@@ -271,11 +301,11 @@ export function AppLayout({ role }: { role: Role }) {
               className={({ isActive }) =>
                 cn(
                   'flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors',
-                  isActive ? ACTIVE_BG[role] : 'text-muted-warm',
+                  isActive ? cn(ACTIVE_BG[role], 'tet-noi') : 'text-muted-warm',
                 )
               }
             >
-              {item.icon}
+              {tet ? item.iconTet : item.icon}
               <span>{item.label}</span>
             </NavLink>
           ))}

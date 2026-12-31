@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 import { isDemoMode, isSupabaseConfigured } from '../lib/supabase'
 import { DemoQuickLogin } from './Demo'
+import { useGiaoDienTet } from '../hooks/useGiaoDienTet'
+import { cn } from '../lib/cn'
+import { Logo } from './Logo'
+import { TrangTriTet } from './tet/TrangTriTet'
 import { Alert } from './ui'
 
 export function AuthLayout({
@@ -12,13 +16,13 @@ export function AuthLayout({
   subtitle?: string
   children: ReactNode
 }) {
+  const tet = useGiaoDienTet()
   return (
-    <div className="flex min-h-dvh items-start justify-center px-4 py-10 sm:items-center">
+    <div className={cn('flex min-h-dvh items-start justify-center px-4 py-10 sm:items-center', tet && 'tet-dangnhap')}>
+      {tet && <TrangTriTet />}
       <div className="w-full max-w-md">
-        <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 grid size-12 place-items-center rounded-xl bg-coral text-lg font-bold text-ink">
-            π
-          </div>
+        <div className="mb-6 text-center" data-chao>
+          <Logo tet={tet} className="mx-auto mb-3 size-16" />
           <h1 className="text-2xl font-bold text-ink">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-muted-warm">{subtitle}</p>}
         </div>
